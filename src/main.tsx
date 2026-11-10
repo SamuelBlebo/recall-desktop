@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import { init } from "./lib/store";
+import { setupPwa } from "./lib/pwa";
 import "./styles.css";
 
 // Block the browser's right-click menu & reload shortcuts so it feels like a desktop app.
@@ -16,3 +17,4 @@ if ("__TAURI_INTERNALS__" in window) {
 
 createRoot(document.getElementById("root")!).render(<App />);
 void init();
+setupPwa();

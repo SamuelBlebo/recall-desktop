@@ -7,6 +7,7 @@ import { openImport } from "../components/ImportCsv";
 import { deckOptions } from "../components/NoteEditor";
 import { confirmDialog } from "../components/ui";
 import { SyncCard } from "../components/Account";
+import { InstallCard } from "../components/Install";
 import type { Settings } from "../lib/types";
 
 /** Reviews per day relative to the 90% default (from FSRS's interval formula). */
@@ -86,6 +87,7 @@ export function SettingsPage() {
       </div>
 
       <SyncCard />
+      <InstallCard />
 
       <div className="card pad mt">
         <p className="ptitle" style={{ fontSize: 15 }}>Import &amp; export</p>

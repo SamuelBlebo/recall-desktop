@@ -125,7 +125,12 @@ export function Toasts() {
   const list = useSyncExternalStore(subscribeToasts, getToasts);
   return (
     <div className="toasts" aria-live="polite">
-      {list.map((t) => <div key={t.id} className="toast">{t.text}</div>)}
+      {list.map((t) => (
+        <div key={t.id} className="toast">
+          {t.text}
+          {t.action && <button className="toast-btn" onClick={t.action.run}>{t.action.label}</button>}
+        </div>
+      ))}
     </div>
   );
 }

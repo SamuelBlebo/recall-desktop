@@ -6,6 +6,8 @@ import { toast } from "../lib/toast";
 import { exportDeckCsv } from "../lib/exporter";
 import { ActivityPanel } from "../components/charts";
 import { openImport } from "../components/ImportCsv";
+import { InstallBanner } from "../components/Install";
+import { useSync } from "../lib/cloud/status";
 import { Icon, Menu, confirmDialog, go, promptDialog, study } from "../components/ui";
 import type { Deck } from "../lib/types";
 
@@ -75,6 +77,7 @@ function DeckRows({ parent, depth }: { parent: number | null; depth: number }) {
 
 export function DecksPage() {
   useStore();
+  const sync = useSync();
   const all = counts(deckWithChildren("all"));
   const date = new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
 
@@ -82,9 +85,14 @@ export function DecksPage() {
     return (
       <>
         <div className="phead"><h1>Decks</h1></div>
+        <InstallBanner />
         <div className="card empty">
           <div className="big">Welcome to Recall</div>
-          <p className="psub" style={{ marginBottom: 20 }}>Everything stays on this PC. No internet needed.</p>
+          <p className="psub" style={{ marginBottom: 20 }}>
+            {sync.state === "off" || sync.state === "signedOut"
+              ? S.storage === "sqlite" ? "Everything stays on this PC. No internet needed." : "Your cards are saved in this browser."
+              : "Your cards are saved to your account and sync to every device you sign in on."}
+          </p>
           <div className="row" style={{ justifyContent: "center" }}>
             <button className="btn pri" onClick={() => newDeckFlow()}>+ Create a deck</button>
             <button className="btn ghost" onClick={() => openImport({})}><Icon name="upload" size={16} />Import CSV</button>
@@ -103,6 +111,7 @@ export function DecksPage() {
         <button className="btn ghost" onClick={() => newDeckFlow()}>+ New deck</button>
         <button className="btn pri" onClick={() => study("all")}>Study all · {all.newCount + all.learn + all.due}</button>
       </div>
+      <InstallBanner />
       <ActivityPanel />
       <div className="card pad mt" style={{ paddingBottom: 8 }}>
         <p className="ptitle">Your decks</p>
