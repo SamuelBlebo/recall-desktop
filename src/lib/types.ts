@@ -85,7 +85,7 @@ export const DEFAULT_SETTINGS: Settings = {
   dayStartHour: 4,
   fuzz: true,
   theme: "system",
-  profileName: "Blebo",
+  profileName: "",
   backupEveryMin: 30,
   keepBackups: 30,
   lastBackup: 0,

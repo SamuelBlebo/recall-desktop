@@ -22,6 +22,7 @@ function Side() {
   const sync = useSync();
   const k = counts(deckWithChildren("all"));
   const due = k.due + k.learn;
+  const name = S.settings.profileName || sync.email.split("@")[0];
   const btn = ([v, label]: [View, string]) => (
     <button key={v} className={`nav ${nav.view === v ? "on" : ""}`} onClick={() => (v === "study" ? go("study", { studyDeck: nav.view === "study" ? nav.studyDeck : "all", studySeq: nav.view === "study" ? nav.studySeq : nav.studySeq + 1 }) : go(v))}>
       <Icon name={v} />{label}
@@ -38,8 +39,8 @@ function Side() {
       <div className="foot">
         {btn(["settings", "Settings"])}
         <div className="user">
-          <div className="av">{(S.settings.profileName || "?").slice(0, 1).toUpperCase()}</div>
-          <div><b>{S.settings.profileName || "You"}</b><span>{sync.state !== "off" && sync.state !== "signedOut" ? syncLabel(sync) : S.storage === "sqlite" ? "Offline · saved on this PC" : "This browser only"}</span></div>
+          <div className="av">{(name || "?").slice(0, 1).toUpperCase()}</div>
+          <div><b>{name || "You"}</b><span>{sync.state !== "off" && sync.state !== "signedOut" ? syncLabel(sync) : S.storage === "sqlite" ? "Offline · saved on this PC" : "This browser only"}</span></div>
         </div>
       </div>
     </aside>
