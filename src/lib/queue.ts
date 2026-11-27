@@ -36,19 +36,25 @@ export interface Counts {
   due: number;
 }
 
+/** New cards each deck may still show today; every deck has its own allowance. */
+const newLeft = (deckId: number) => Math.max(0, S.settings.newPerDeck - (todayDone().newDone.get(deckId) ?? 0));
+
 /** New / learning / due counts for a set of decks, after daily limits. */
 export function counts(ids: Set<number>): Counts {
   const end = dayEnd(S.settings.dayStartHour);
-  let n = 0, l = 0, r = 0;
+  const fresh = new Map<number, number>();
+  let l = 0, r = 0;
   for (const c of S.cards) {
     if (c.suspended || !ids.has(c.deckId)) continue;
-    if (c.state === NEW) n++;
+    if (c.state === NEW) fresh.set(c.deckId, (fresh.get(c.deckId) ?? 0) + 1);
     else if (isLearning(c)) l++;
     else if (c.due <= end) r++;
   }
+  let n = 0;
+  for (const [id, k] of fresh) n += Math.min(k, newLeft(id));
   const done = todayDone();
   return {
-    newCount: Math.max(0, Math.min(n, S.settings.newPerDay - sumFor(done.newDone, ids))),
+    newCount: n,
     learn: l,
     due: Math.max(0, Math.min(r, S.settings.reviewsPerDay - sumFor(done.revDone, ids))),
   };
@@ -72,7 +78,7 @@ export function pickNext(ids: Set<number>, opts: { ahead: boolean; exclude?: num
     if (pick) return pick;
   }
   if (k.newCount > 0) {
-    pick = pool.filter((c) => c.state === NEW && !c.skipped).sort((a, b) => a.id - b.id)[0];
+    pick = pool.filter((c) => c.state === NEW && !c.skipped && newLeft(c.deckId) > 0).sort((a, b) => a.id - b.id)[0];
     if (pick) return pick;
   }
   pick = pool.filter((c) => isLearning(c) && !c.skipped && c.due <= now + 20 * MIN).sort(byDue)[0];

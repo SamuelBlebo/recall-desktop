@@ -173,6 +173,19 @@ export function moveDeck(id: number, parentId: number | null) {
   bump();
 }
 
+/** Moves a deck to `index` among its siblings and renumbers them. */
+export function reorderDeck(id: number, index: number) {
+  const d = deckById(id);
+  if (!d) return;
+  const sibs = childDecks(d.parentId).filter((x) => x.id !== id);
+  sibs.splice(Math.max(0, Math.min(index, sibs.length)), 0, d);
+  const changed = sibs.filter((x, i) => x.position !== i);
+  changed.forEach((x) => (x.position = sibs.indexOf(x)));
+  if (!changed.length) return;
+  save(P.saveDecks(changed));
+  bump();
+}
+
 export function toggleCollapsed(id: number) {
   const d = deckById(id);
   if (!d) return;

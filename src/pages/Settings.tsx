@@ -56,7 +56,7 @@ export function SettingsPage() {
           <input type="range" min={70} max={97} value={Math.round(s.retention * 100)} style={{ width: "100%" }}
             onChange={(e) => updateSettings({ retention: Number(e.target.value) / 100 })} />
           <p className="psub small">How sure you want to be of remembering a card when it comes up. Daily workload ≈ <b>{workload(s.retention)}%</b> of the 90% default. Before exams, 92–95% is good.</p>
-          <Num label="New cards per day" k="newPerDay" min={0} max={9999} />
+          <Num label="New cards per day (for each deck)" k="newPerDeck" min={0} max={9999} />
           <Num label="Maximum reviews per day" k="reviewsPerDay" min={0} max={99999} />
           <Num label="Leech threshold (forgets before a card is suspended)" k="leechThreshold" min={2} max={99} />
           <Num label="Next day starts at (hour, 0–23)" k="dayStartHour" min={0} max={23} hint="Studying past midnight still counts as the same day until this hour." />

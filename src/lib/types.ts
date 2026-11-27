@@ -65,7 +65,7 @@ export interface Revlog {
 
 export interface Settings {
   retention: number;
-  newPerDay: number;
+  newPerDeck: number;
   reviewsPerDay: number;
   leechThreshold: number;
   dayStartHour: number;
@@ -79,7 +79,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   retention: 0.9,
-  newPerDay: 20,
+  newPerDeck: 40,
   reviewsPerDay: 200,
   leechThreshold: 8,
   dayStartHour: 4,
