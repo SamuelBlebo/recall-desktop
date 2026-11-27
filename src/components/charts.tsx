@@ -172,7 +172,6 @@ export function ActivityPanel() {
           {stat("This semester", sem.reviews.toLocaleString(), `studied ${sem.daysStudied}/${span} days`)}
         </div>
       </div>
-      <div className="recallsec"><RecallDots /></div>
       </>}
     </div>
   );
