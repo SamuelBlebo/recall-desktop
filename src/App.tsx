@@ -181,7 +181,7 @@ export default function App() {
       <Palette />
       <ModalHost />
       <Toasts />
-      <TipHost />
+      {nav.view !== "decks" && <TipHost />}
       {dragging && <div className="drop">Drop a CSV file to import it</div>}
     </div>
   );

@@ -11,7 +11,7 @@ import { useSync } from "../lib/cloud/status";
 import { Icon, Menu, confirmDialog, go, promptDialog, study } from "../components/ui";
 import type { Deck } from "../lib/types";
 import { NEW } from "../lib/types";
-import { useTip } from "../components/Tips";
+import { TipHost, useTip } from "../components/Tips";
 
 export async function newDeckFlow(parent?: Deck) {
   const prefix = parent ? deckFullName(parent.id) + "::" : "";
@@ -150,7 +150,10 @@ export function DecksPage() {
         <button className="btn pri" onClick={() => study("all")}>Study all · {all.newCount + all.learn + all.due}</button>
       </div>
       <InstallBanner />
-      <ActivityPanel />
+      <div className="toprow">
+        <ActivityPanel />
+        <TipHost inline />
+      </div>
       <div className="card pad mt" style={{ paddingBottom: 8 }}>
         <p className="ptitle">Your decks</p>
         <p className="psub" style={{ marginBottom: 8 }}>Click a deck to study it. Drag ⋮⋮ to reorder. <span className="n">New</span> · <span className="l">Learning</span> · <span className="d">Due</span></p>

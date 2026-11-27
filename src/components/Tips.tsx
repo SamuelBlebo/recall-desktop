@@ -52,8 +52,8 @@ export function useTip(id: TipId, when: boolean) {
 const seen = () => new Set(S.settings.seenTips);
 export const resetTips = () => updateSettings({ seenTips: [], tips: true });
 
-/** Shows the first relevant tip that hasn't been seen, after a short pause. */
-export function TipHost() {
+/** Shows the first relevant tip that hasn't been seen, after a short pause. `inline` sits in the page instead of floating. */
+export function TipHost({ inline }: { inline?: boolean }) {
   useStore();
   const nav = useNav();
   useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => snap);
@@ -72,7 +72,7 @@ export function TipHost() {
   const tip = TIPS[shown];
   const dismiss = () => updateSettings({ seenTips: [...S.settings.seenTips, shown] });
   return (
-    <div className={`tippop ${nav.view === "study" ? "top" : ""}`} role="status">
+    <div className={`tippop ${inline ? "inline" : nav.view === "study" ? "top" : ""}`} role="status">
       <div className="tippop-head">
         <span className="aitip-badge">Tip</span>
         <b>{tip.title}</b>
