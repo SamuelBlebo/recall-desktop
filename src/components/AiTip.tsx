@@ -8,7 +8,7 @@ Give me an Anki CSV file I can download and import:
 - Write formulas in LaTeX between $ signs, e.g. $v = 1/(1+i)$.
 - Put any field that contains a comma in double quotes.`;
 
-async function copyPrompt() {
+export async function copyPrompt() {
   try {
     await navigator.clipboard.writeText(AI_PROMPT);
     toast("Prompt copied. Paste it into your AI chat with your slides.");

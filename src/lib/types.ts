@@ -76,6 +76,8 @@ export interface Settings {
   keepBackups: number;
   lastBackup: number;
   onboarded: boolean;
+  tips: boolean;
+  seenTips: string[];
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -91,6 +93,8 @@ export const DEFAULT_SETTINGS: Settings = {
   keepBackups: 30,
   lastBackup: 0,
   onboarded: false,
+  tips: true,
+  seenTips: [],
 };
 
 export interface Snapshot {

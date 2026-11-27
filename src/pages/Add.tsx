@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTip } from "../components/Tips";
 import { S, addNotes, deckFullName, useStore } from "../lib/store";
 import { clozeOrds, noteOrds, renderCard } from "../lib/cloze";
 import { rich } from "../lib/rich";
@@ -27,6 +28,8 @@ export function AddPage() {
     last = { kind, tags };
   }, [kind, tags]);
   useEffect(() => frontRef.current?.focus(), []);
+  useTip("cloze", kind === "cloze");
+  useTip("math", kind !== "cloze");
 
   const isCloze = kind === "cloze";
   const preview = useMemo(() => {

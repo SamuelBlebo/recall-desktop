@@ -13,6 +13,7 @@ import { openImport } from "./components/ImportCsv";
 import { Icon, ModalHost, Toasts, anyModalOpen, go, useNav, type View } from "./components/ui";
 import { SignOutButton, WebSignIn } from "./components/Account";
 import { Onboarding } from "./components/Onboarding";
+import { TipHost, keyboardTips, useTip } from "./components/Tips";
 import { cloudConfigured } from "./lib/cloud/config";
 import { syncLabel, useSync } from "./lib/cloud/status";
 
@@ -66,6 +67,7 @@ export default function App() {
   });
   const [dragging, setDragging] = useState(false);
   const [guide, setGuide] = useState(false);
+  useTip("palette", s.ready && keyboardTips() && S.revlog.length >= 20);
 
   // Settings → "Show the guide again"
   useEffect(() => {
@@ -179,6 +181,7 @@ export default function App() {
       <Palette />
       <ModalHost />
       <Toasts />
+      <TipHost />
       {dragging && <div className="drop">Drop a CSV file to import it</div>}
     </div>
   );

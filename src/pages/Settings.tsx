@@ -9,6 +9,7 @@ import { confirmDialog } from "../components/ui";
 import { SignOutButton, SyncCard } from "../components/Account";
 import { useSync } from "../lib/cloud/status";
 import { InstallCard } from "../components/Install";
+import { resetTips } from "../components/Tips";
 import type { Settings } from "../lib/types";
 
 /** Reviews per day relative to the 90% default (from FSRS's interval formula). */
@@ -74,6 +75,8 @@ export function SettingsPage() {
           <label className="f">Your name</label>
           <input className="input" value={s.profileName} onChange={(e) => updateSettings({ profileName: e.target.value })} />
           <button className="btn sm ghost" style={{ marginTop: 10 }} onClick={() => window.dispatchEvent(new Event("recall-guide"))}>Show the getting-started guide</button>
+          <label className="check"><input type="checkbox" checked={s.tips} onChange={(e) => updateSettings({ tips: e.target.checked })} />Show tips when they're useful</label>
+          <button className="btn sm ghost" style={{ marginTop: 8 }} onClick={() => (resetTips(), toast("Tips will show again"))}>Show all tips again</button>
 
           <p className="ptitle" style={{ fontSize: 15, marginTop: 22 }}>Backups</p>
           <p className="psub small">

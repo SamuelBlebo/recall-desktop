@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useTip } from "../components/Tips";
 import { S, addTagsToNotes, deckById, deckFullName, deleteNotes, patchCards, resetCards, useStore } from "../lib/store";
 import { searchCards } from "../lib/search";
 import { stripCloze } from "../lib/cloze";
@@ -32,6 +33,7 @@ export function BrowsePage() {
   const q = nav.browseQuery;
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: "added", desc: false });
   const [checked, setChecked] = useState<Set<number>>(new Set());
+  useTip("search", S.cards.length > 0);
 
   const list = useMemo(() => {
     let res: Card[];

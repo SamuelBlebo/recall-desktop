@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { keyboardTips, useTip } from "../components/Tips";
 import { S, answerCard, deckById, deckFullName, deckWithChildren, patchCards, undoAnswer, useStore, type AnswerResult } from "../lib/store";
 import { counts, nextDueAfterNow, pickNext } from "../lib/queue";
 import { previewIntervals, recallChance } from "../lib/scheduler";
@@ -25,6 +26,9 @@ export function StudyPage() {
   const history = useRef<AnswerResult[]>([]);
   const started = useRef(Date.now());
   const typedRef = useRef<HTMLInputElement>(null);
+  useTip("rate", shown);
+  useTip("keys", keyboardTips() && done >= 3);
+  useTip("daily", done > 0 && cardId == null);
 
   const loadNext = useCallback(
     (exclude?: number, aheadNow = ahead) => {

@@ -10,6 +10,8 @@ import { InstallBanner } from "../components/Install";
 import { useSync } from "../lib/cloud/status";
 import { Icon, Menu, confirmDialog, go, promptDialog, study } from "../components/ui";
 import type { Deck } from "../lib/types";
+import { NEW } from "../lib/types";
+import { useTip } from "../components/Tips";
 
 export async function newDeckFlow(parent?: Deck) {
   const prefix = parent ? deckFullName(parent.id) + "::" : "";
@@ -107,6 +109,13 @@ export function DecksPage() {
   useStore();
   const sync = useSync();
   const [drag, setDrag] = useState<Drag | null>(null);
+  const emptyDeck = S.decks.some((d) => !S.cards.some((c) => c.deckId === d.id)) && S.cards.length < 20;
+  const hasSiblings = S.decks.some((d, _, all) => all.some((x) => x !== d && x.parentId === d.parentId));
+  const bigDeck = S.decks.some((d) => S.cards.filter((c) => c.deckId === d.id && c.state === NEW).length > S.settings.newPerDeck);
+  useTip("aiCsv", S.decks.length > 0 && emptyDeck);
+  useTip("limit", bigDeck);
+  useTip("drag", hasSiblings);
+  useTip("importMore", S.cards.length >= 20 && S.revlog.length >= 30);
   const all = counts(deckWithChildren("all"));
   const date = new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
 

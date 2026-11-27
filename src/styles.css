@@ -340,6 +340,17 @@ svg text { fill: var(--mute); font-size: 10px; }
 .obdots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
 .obdots i.on { background: var(--ink); width: 20px; border-radius: 99px; }
 
+.tippop { position: fixed; right: 20px; bottom: 20px; z-index: 55; width: min(340px, calc(100vw - 24px)); background: var(--panel); border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--line)); border-radius: 16px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .14); animation: tipin .25s ease-out; }
+.tippop-head { display: flex; align-items: center; gap: 8px; }
+.tippop-head b { flex: 1; font-size: 14px; }
+.tippop-x { border: 0; background: none; color: var(--mute); font-size: 20px; line-height: 1; padding: 0 2px; }
+.tippop-x:hover { color: var(--ink); }
+.tippop p { margin: 6px 0 0; font-size: 13px; color: var(--mute); line-height: 1.5; }
+.tippop p b { color: var(--ink); }
+.tippop code { font-size: 12px; background: var(--panel2); padding: 1px 5px; border-radius: 6px; }
+.tippop.top { top: 20px; bottom: auto; }
+@keyframes tipin { from { opacity: 0; transform: translateY(8px); } }
+
 @media (max-width: 860px) {
   .authpage { grid-template-columns: 1fr; }
   .authhero { display: none; }
@@ -347,6 +358,8 @@ svg text { fill: var(--mute); font-size: 10px; }
   .authcard .logo.mobonly { display: flex; padding: 0 0 26px; }
 }
 @media (max-width: 760px) {
+  .tippop { right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .tippop.top { top: 12px; bottom: auto; }
   .obcard .logo { display: flex; }
   .ig { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
   .ig::before { display: none; }
