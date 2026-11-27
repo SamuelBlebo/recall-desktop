@@ -12,6 +12,7 @@
   "dependencies": {
     "@tauri-apps/api": "^2.12.4",
     "@tauri-apps/plugin-sql": "^2.6.0",
+    "fflate": "0.8.2",
     "firebase": "^12.19.0",
     "katex": "^0.19.1",
     "react": "^19.3.1",

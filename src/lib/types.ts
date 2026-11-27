@@ -78,6 +78,8 @@ export interface Settings {
   onboarded: boolean;
   tips: boolean;
   seenTips: string[];
+  speak: boolean;
+  voice: string;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -95,6 +97,8 @@ export const DEFAULT_SETTINGS: Settings = {
   onboarded: false,
   tips: true,
   seenTips: [],
+  speak: false,
+  voice: "",
 };
 
 export interface Snapshot {

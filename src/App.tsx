@@ -14,6 +14,9 @@ import { Icon, ModalHost, Toasts, anyModalOpen, go, useNav, type View } from "./
 import { SignOutButton, WebSignIn } from "./components/Account";
 import { Onboarding } from "./components/Onboarding";
 import { TipHost, keyboardTips, useTip } from "./components/Tips";
+import { openSharedDeck, pendingShare, rememberShareLink } from "./components/Share";
+
+rememberShareLink();
 import { cloudConfigured } from "./lib/cloud/config";
 import { syncLabel, useSync } from "./lib/cloud/status";
 
@@ -67,6 +70,14 @@ export default function App() {
   });
   const [dragging, setDragging] = useState(false);
   const [guide, setGuide] = useState(false);
+
+  // a ?share= link: offer the deck once this device is signed in (or local) and up to date
+  useEffect(() => {
+    const id = pendingShare();
+    // "off" only counts when there is no cloud at all; on the web it just means sync hasn't started yet
+    const ok = sync.state === "synced" || (sync.state === "signedOut" && (isDesktop() || skipSignIn)) || (sync.state === "off" && !cloudConfigured());
+    if (id && s.ready && ok) openSharedDeck(id);
+  }, [s.ready, sync.state, skipSignIn]);
   useTip("palette", s.ready && keyboardTips() && S.revlog.length >= 20);
 
   // Settings → "Show the guide again"
@@ -132,7 +143,7 @@ export default function App() {
       if (anyModalOpen()) return;
       e.preventDefault();
       const f = e.dataTransfer?.files[0];
-      if (f && /\.(csv|tsv|txt)$/i.test(f.name)) openImport({ file: f });
+      if (f && /\.(csv|tsv|txt|xlsx?)$/i.test(f.name)) openImport({ file: f });
     };
     window.addEventListener("dragenter", enter);
     window.addEventListener("dragleave", leave);
@@ -171,7 +182,7 @@ export default function App() {
 
   // first run: wait until the account's cards have arrived so returning users never see it
   const settled = sync.state === "synced" || sync.state === "off" || sync.state === "signedOut";
-  if (guide || (settled && !S.settings.onboarded && !S.decks.length)) return <><Onboarding onDone={() => setGuide(false)} /><Toasts /></>;
+  if (guide || (settled && !S.settings.onboarded && !S.decks.length && !pendingShare())) return <><Onboarding onDone={() => setGuide(false)} /><Toasts /></>;
 
   const Page = PAGES[nav.view];
   return (

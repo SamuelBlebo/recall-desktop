@@ -10,8 +10,9 @@ import { InstallBanner } from "../components/Install";
 import { useSync } from "../lib/cloud/status";
 import { Icon, Menu, confirmDialog, go, promptDialog, study } from "../components/ui";
 import type { Deck } from "../lib/types";
-import { NEW } from "../lib/types";
+import { NEW, REVIEW } from "../lib/types";
 import { TipHost, useTip } from "../components/Tips";
+import { openShareDialog } from "../components/Share";
 
 export async function newDeckFlow(parent?: Deck) {
   const prefix = parent ? deckFullName(parent.id) + "::" : "";
@@ -20,6 +21,26 @@ export async function newDeckFlow(parent?: Deck) {
   if (!name) return;
   ensureDeckPath(prefix + name);
   toast("Deck created");
+}
+
+/** Share of a deck's cards (with subdecks) that have graduated to regular reviews. */
+function mastery(ids: Set<number>) {
+  let total = 0, learned = 0;
+  for (const c of S.cards) {
+    if (c.suspended || !ids.has(c.deckId)) continue;
+    total++;
+    if (c.state === REVIEW) learned++;
+  }
+  return total ? Math.round((learned / total) * 100) : null;
+}
+
+function Mastery({ pct }: { pct: number | null }) {
+  if (pct == null) return <span className="z">–</span>;
+  return (
+    <span className="mast" title={`${pct}% of cards learned`}>
+      <span className="mbar hidem"><i style={{ width: `${pct}%` }} /></span>{pct}%
+    </span>
+  );
 }
 
 function Status({ due, fresh }: { due: number; fresh: number }) {
@@ -59,7 +80,8 @@ function DeckRows({ parent, depth, drag, setDrag }: { parent: number | null; dep
     <>
       {childDecks(parent).map((d) => {
         const kids = childDecks(d.id).length > 0;
-        const k = counts(deckWithChildren(d.id));
+        const tree = deckWithChildren(d.id);
+        const k = counts(tree);
         return (
           <Fragment key={d.id}>
             <tr data-deck={d.id} data-parent={String(d.parentId)}
@@ -74,6 +96,7 @@ function DeckRows({ parent, depth, drag, setDrag }: { parent: number | null; dep
               <td className={`num n ${k.newCount ? "" : "z"}`}>{k.newCount}</td>
               <td className={`num l ${k.learn ? "" : "z"}`}>{k.learn}</td>
               <td className={`num d ${k.due ? "" : "z"}`}>{k.due}</td>
+              <td className="mcol"><Mastery pct={mastery(tree)} /></td>
               <td className="hidem"><Status due={k.due + k.learn} fresh={k.newCount} /></td>
               <td className="deckacts">
                 <div className="row" style={{ justifyContent: "flex-end", flexWrap: "nowrap", gap: 6 }}>
@@ -81,6 +104,7 @@ function DeckRows({ parent, depth, drag, setDrag }: { parent: number | null; dep
                 <Menu items={[
                   ["Add cards here", () => go("add", { addDeck: d.id })],
                   ["Browse cards", () => go("browse", { browseQuery: `deck:${deckFullName(d.id).replace(/ /g, "_")}`, browseSel: null })],
+                  ["Share with classmates", () => openShareDialog(d.id)],
                   ["New subdeck", () => newDeckFlow(d)],
                   ["Rename", async () => { const n = await promptDialog("Rename deck", d.name); if (n) renameDeck(d.id, n); }],
                   ["Import CSV into this deck", () => openImport({ deckId: d.id })],
@@ -158,7 +182,7 @@ export function DecksPage() {
         <p className="ptitle">Your decks</p>
         <p className="psub" style={{ marginBottom: 8 }}>Click a deck to study it. Drag ⋮⋮ to reorder. <span className="n">New</span> · <span className="l">Learning</span> · <span className="d">Due</span></p>
         <table className="decktable">
-          <thead><tr><th>Deck</th><th className="num">New</th><th className="num">Learn</th><th className="num">Due</th><th className="hidem">Status</th><th /></tr></thead>
+          <thead><tr><th>Deck</th><th className="num">New</th><th className="num">Learn</th><th className="num">Due</th><th className="mcol">Learned</th><th className="hidem">Status</th><th /></tr></thead>
           <tbody><DeckRows parent={null} depth={0} drag={drag} setDrag={setDrag} /></tbody>
         </table>
       </div>

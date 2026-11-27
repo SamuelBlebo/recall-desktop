@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { S, backupNow, openBackups, restoreSnapshot, updateSettings, useStore } from "../lib/store";
 import { loadSampleDecks } from "../lib/sample";
 import { exportBackupJson, exportDeckCsv } from "../lib/exporter";
@@ -10,6 +10,7 @@ import { SignOutButton, SyncCard } from "../components/Account";
 import { useSync } from "../lib/cloud/status";
 import { InstallCard } from "../components/Install";
 import { resetTips } from "../components/Tips";
+import { canSpeak, speak, voices } from "../lib/speech";
 import type { Settings } from "../lib/types";
 
 /** Reviews per day relative to the 90% default (from FSRS's interval formula). */
@@ -26,6 +27,34 @@ function Num({ label, k, min, max, hint }: { label: string; k: keyof Settings; m
           if (Number.isFinite(x)) updateSettings({ [k]: Math.min(max, Math.max(min, x)) } as Partial<Settings>);
         }} />
       {hint && <p className="psub small">{hint}</p>}
+    </>
+  );
+}
+
+/** Voice and auto-read for the speaker button on study cards. */
+function ReadAloud() {
+  const s = S.settings;
+  const [list, setList] = useState(voices);
+  useEffect(() => {
+    if (!canSpeak()) return;
+    const load = () => setList(voices());
+    speechSynthesis.addEventListener("voiceschanged", load);
+    return () => speechSynthesis.removeEventListener("voiceschanged", load);
+  }, []);
+  if (!canSpeak()) return null;
+  return (
+    <>
+      <p className="ptitle" style={{ fontSize: 15, marginTop: 22 }}>Read aloud</p>
+      <p className="psub small">Tap the speaker on a study card, or press R. Uses your device's own voices, so it works offline.</p>
+      <label className="f">Voice</label>
+      <div className="row" style={{ flexWrap: "nowrap" }}>
+        <select className="input" value={s.voice} onChange={(e) => updateSettings({ voice: e.target.value })}>
+          <option value="">Device default</option>
+          {list.map((v) => <option key={v.name} value={v.name}>{v.name} ({v.lang})</option>)}
+        </select>
+        <button className="btn sm" onClick={() => speak("This is how your cards will sound.")}>Test</button>
+      </div>
+      <label className="check"><input type="checkbox" checked={s.speak} onChange={(e) => updateSettings({ speak: e.target.checked })} />Read each card aloud automatically</label>
     </>
   );
 }
@@ -77,6 +106,7 @@ export function SettingsPage() {
           <button className="btn sm ghost" style={{ marginTop: 10 }} onClick={() => window.dispatchEvent(new Event("recall-guide"))}>Show the getting-started guide</button>
           <label className="check"><input type="checkbox" checked={s.tips} onChange={(e) => updateSettings({ tips: e.target.checked })} />Show tips when they're useful</label>
           <button className="btn sm ghost" style={{ marginTop: 8 }} onClick={() => (resetTips(), toast("Tips will show again"))}>Show all tips again</button>
+          <ReadAloud />
 
           <p className="ptitle" style={{ fontSize: 15, marginTop: 22 }}>Backups</p>
           <p className="psub small">

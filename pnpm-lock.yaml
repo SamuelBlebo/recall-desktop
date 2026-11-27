@@ -14,6 +14,9 @@ importers:
       '@tauri-apps/plugin-sql':
         specifier: ^2.6.0
         version: 2.6.0
+      fflate:
+        specifier: 0.8.2
+        version: 0.8.2
       firebase:
         specifier: ^12.19.0
         version: 12.19.0
@@ -684,6 +687,9 @@ packages:
     peerDependenciesMeta:
       picomatch:
         optional: true
+
+  fflate@0.8.2:
+    resolution: {integrity: sha512-cPJU47OaAoCbg0pBvzsgpTPhmhqI5eJjh/JIu8tPj5q+T7iLvW/JAYUqmE7KOB4R1ZyEhzBaIQpQpardBF5z8A==}
 
   firebase@12.19.0:
     resolution: {integrity: sha512-kwXCLcI0ly2lkwygkbuRx6SsX3DSO96355YrWh9SWZ5ncsxK/y5cirn3sY6nZVSiBVE++2nL6Hchzu1EB8uohQ==}
@@ -1502,6 +1508,8 @@ snapshots:
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
+
+  fflate@0.8.2: {}
 
   firebase@12.19.0:
     dependencies:

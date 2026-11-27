@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { keyboardTips, useTip } from "../components/Tips";
+import { canSpeak, speak, spokenText, stopSpeaking } from "../lib/speech";
 import { S, answerCard, deckById, deckFullName, deckWithChildren, patchCards, undoAnswer, useStore, type AnswerResult } from "../lib/store";
 import { counts, nextDueAfterNow, pickNext } from "../lib/queue";
 import { previewIntervals, recallChance } from "../lib/scheduler";
@@ -134,6 +135,7 @@ export function StudyPage() {
       else if (key === "e") edit();
       else if (key === "@" || (e.shiftKey && key === "2")) suspend();
       else if (key === "f") setNav({ focus: !nav.focus });
+      else if (key === "r") say();
       else if (key === "escape") go("decks");
       else return;
     };
@@ -144,6 +146,17 @@ export function StudyPage() {
   useEffect(() => {
     if (card && note?.kind === "type" && !shown) typedRef.current?.focus();
   }, [card?.id, shown]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // read aloud: the question, then just the answer part once it's shown
+  const say = () => {
+    if (!faces || !note) return;
+    const html = !shown ? faces.question : note.kind === "basic" || note.kind === "rev" ? faces.answer.split(/<hr\s*\/?>/i).pop()! : faces.answer;
+    speak(spokenText(html));
+  };
+  useEffect(() => {
+    if (S.settings.speak && card) say();
+  }, [card?.id, shown]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => stopSpeaking, []);
 
   const deckName = nav.studyDeck === "all" ? "All decks" : deckById(nav.studyDeck)?.name ?? "Deck";
   const isLearn = card && (card.state === LEARNING || card.state === RELEARNING);
@@ -208,6 +221,11 @@ export function StudyPage() {
     <div className="stage">
       {head}
       <div className={`card face${long ? " long" : ""}`}>
+        {canSpeak() && (
+          <button className="speakbtn" onClick={say} title="Read aloud (R)" aria-label="Read aloud">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></svg>
+          </button>
+        )}
         <div dangerouslySetInnerHTML={{ __html: body }} />
         {faces.expected != null && !shown && (
           <div className="typed">

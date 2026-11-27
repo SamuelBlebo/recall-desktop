@@ -140,7 +140,7 @@ svg text { fill: var(--mute); font-size: 10px; }
 .sbar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .prog { height: 3px; background: var(--line); border-radius: 4px; overflow: hidden; flex: 1; }
 .prog i { display: block; height: 100%; background: var(--ink); }
-.face { min-height: 320px; padding: 44px 40px; font-size: 22px; line-height: 1.55; text-align: center; display: flex; flex-direction: column; justify-content: center; border-radius: 22px; overflow-wrap: break-word; }
+.face { position: relative; min-height: 320px; padding: 44px 40px; font-size: 22px; line-height: 1.55; text-align: center; display: flex; flex-direction: column; justify-content: center; border-radius: 22px; overflow-wrap: break-word; }
 .face > * { min-width: 0; max-width: 100%; }
 .face.long { text-align: left; font-size: 19px; }
 /* math: display equations sit in a soft panel and scroll sideways instead of overflowing the card */
@@ -259,6 +259,7 @@ svg text { fill: var(--mute); font-size: 10px; }
   .decktable { --cellx: 8px; --indent: 14px; }
   .decktable td, .decktable th { padding-left: 8px; padding-right: 8px; }
   .decktable .num { width: 38px; }
+  .decktable .mcol { width: 46px; font-size: 12px; }
   .deckacts { width: 40px; }
   .tablewrap { max-height: none; overflow-x: auto; }
   table { font-size: 13px; }
@@ -339,6 +340,16 @@ svg text { fill: var(--mute); font-size: 10px; }
 .obdots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
 .obdots i.on { background: var(--ink); width: 20px; border-radius: 99px; }
 
+.speakbtn { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 10px; border: 0; background: none; color: var(--mute); display: grid; place-items: center; }
+.speakbtn:hover { background: var(--panel2); color: var(--ink); }
+.mcol { width: 120px; white-space: nowrap; font-size: 13px; color: var(--mute); }
+.mast { display: inline-flex; align-items: center; gap: 8px; }
+.mbar { width: 56px; height: 6px; border-radius: 99px; background: var(--panel2); overflow: hidden; }
+.mbar i { display: block; height: 100%; background: var(--good); border-radius: 99px; }
+.cardfield { position: relative; }
+.cardfield textarea { padding-bottom: 36px; }
+.picbtn { position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--mute); border-radius: 8px; padding: 3px 9px; font-size: 12px; }
+.picbtn:hover { color: var(--ink); border-color: var(--ink); }
 .tippop { position: fixed; right: 20px; bottom: 20px; z-index: 55; width: min(340px, calc(100vw - 24px)); background: var(--panel); border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--line)); border-radius: 16px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .14); animation: tipin .25s ease-out; }
 .tippop-head { display: flex; align-items: center; gap: 8px; }
 .tippop-head { justify-content: space-between; }

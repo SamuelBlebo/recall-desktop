@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTip } from "../components/Tips";
+import { CardField } from "../components/CardField";
 import { S, addNotes, deckFullName, useStore } from "../lib/store";
 import { clozeOrds, noteOrds, renderCard } from "../lib/cloze";
 import { rich } from "../lib/rich";
@@ -70,7 +71,7 @@ export function AddPage() {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") (e.preventDefault(), add());
     if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "c" && isCloze && frontRef.current) {
       e.preventDefault();
-      wrapCloze(frontRef.current, front, setFront);
+      wrapCloze(frontRef.current);
     }
   };
 
@@ -98,13 +99,13 @@ export function AddPage() {
           </div>
           <label className="f">
             {isCloze ? "Text" : "Front"}
-            {isCloze && <button type="button" className="btn sm" style={{ marginLeft: 8 }} onClick={() => frontRef.current && wrapCloze(frontRef.current, front, setFront)}>[…] Cloze selection</button>}
+            {isCloze && <button type="button" className="btn sm" style={{ marginLeft: 8 }} onClick={() => frontRef.current && wrapCloze(frontRef.current)}>[…] Cloze selection</button>}
           </label>
-          <textarea ref={frontRef} className="input" value={front} onChange={(e) => setFront(e.target.value)}
+          <CardField ref={frontRef} value={front} onChange={setFront}
             placeholder={isCloze ? "e.g. The derivative of sin x is {{c1::cos x}}" : kind === "type" ? "Question you'll answer by typing" : "Question"} />
           {dup && <div className="small" style={{ color: "var(--hard)", marginTop: 4 }}>⚠ A note with this exact front already exists.</div>}
           <label className="f">{isCloze ? "Extra (optional)" : kind === "type" ? "Correct answer (what you'll type)" : "Back"}</label>
-          <textarea className="input" style={{ minHeight: 70 }} value={back} onChange={(e) => setBack(e.target.value)} />
+          <CardField style={{ minHeight: 70 }} value={back} onChange={setBack} />
           <label className="f">Tags (space separated, kept for the next card)</label>
           <input className="input" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="e.g. derivatives trap" />
           <div className="row" style={{ marginTop: 16 }}>

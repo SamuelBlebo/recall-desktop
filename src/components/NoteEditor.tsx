@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { CardField, typeInto } from "./CardField";
 import { S, deckFullName, updateNote } from "../lib/store";
 import { clozeOrds } from "../lib/cloze";
 import { splitTags } from "../lib/util";
@@ -17,12 +18,12 @@ export const deckOptions = () =>
   S.decks.map((d) => ({ id: d.id, name: deckFullName(d.id) })).sort((a, b) => a.name.localeCompare(b.name));
 
 /** Wraps the selected text of a textarea in the next {{cN::…}}. */
-export function wrapCloze(el: HTMLTextAreaElement, value: string, set: (v: string) => void) {
+export function wrapCloze(el: HTMLTextAreaElement) {
+  const value = el.value; // what the box shows (pictures as [image N]), so selection offsets line up
   const s = el.selectionStart, e = el.selectionEnd;
   const n = (clozeOrds(value).slice(-1)[0] ?? 0) + 1;
   const sel = value.slice(s, e) || "answer";
-  const next = value.slice(0, s) + `{{c${n}::${sel}}}` + value.slice(e);
-  set(next);
+  typeInto(el, value.slice(0, s) + `{{c${n}::${sel}}}` + value.slice(e));
   requestAnimationFrame(() => {
     el.focus();
     const start = s + `{{c${n}::`.length;
@@ -60,14 +61,14 @@ export function NoteEditor({ noteId, deckId, onSaved }: { noteId: number; deckId
         {isCloze ? "Text" : "Front"}
         {isCloze && (
           <button type="button" className="btn sm" style={{ marginLeft: 8 }}
-            onClick={(e) => wrapCloze(e.currentTarget.parentElement!.nextElementSibling as HTMLTextAreaElement, front, setFront)}>
+            onClick={(e) => wrapCloze(e.currentTarget.parentElement!.nextElementSibling!.querySelector("textarea")!)}>
             […] Cloze selection
           </button>
         )}
       </label>
-      <textarea className="input" value={front} onChange={(e) => setFront(e.target.value)} />
+      <CardField value={front} onChange={setFront} />
       <label className="f">{isCloze ? "Extra (optional)" : "Back"}</label>
-      <textarea className="input" style={{ minHeight: 70 }} value={back} onChange={(e) => setBack(e.target.value)} />
+      <CardField style={{ minHeight: 70 }} value={back} onChange={setBack} />
       <label className="f">Tags (space separated)</label>
       <input className="input" value={tags} onChange={(e) => setTags(e.target.value)} />
       <label className="f">Deck</label>

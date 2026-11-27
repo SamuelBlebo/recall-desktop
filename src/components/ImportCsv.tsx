@@ -8,6 +8,7 @@ import type { NoteKind } from "../lib/types";
 import { deckOptions } from "./NoteEditor";
 import { Icon, Modal, go, openModal } from "./ui";
 import { AiTip } from "./AiTip";
+import { readXlsx, rowsToTsv } from "../lib/xlsx";
 
 const DELIMS: [string, string][] = [[",", "Comma"], ["\t", "Tab"], [";", "Semicolon"], ["|", "Pipe"]];
 const ROLES: [ColumnRole, string][] = [["front", "Front"], ["back", "Back"], ["tags", "Tags"], ["deck", "Deck"], ["ignore", "Ignore"]];
@@ -52,6 +53,8 @@ interface Parsed {
   html: boolean;
 }
 
+const PASTED = "Pasted text";
+
 function ImportWizard({ initialDeck, initialFile, onDone }: { initialDeck?: number; initialFile?: File; onDone: () => void }) {
   const [file, setFile] = useState<Parsed | null>(null);
   const [delim, setDelim] = useState(",");
@@ -64,23 +67,36 @@ function ImportWizard({ initialDeck, initialFile, onDone }: { initialDeck?: numb
   const [skipDupes, setSkipDupes] = useState(true);
   const [extraTags, setExtraTags] = useState("");
   const [error, setError] = useState("");
+  const [pasting, setPasting] = useState(false);
+  const [pasted, setPasted] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const loadedInitial = useRef(false);
 
   const load = async (f: File) => {
     setError("");
     if (f.size > 50 * 1024 * 1024) return setError("That file is over 50 MB. Split it into smaller files.");
-    const raw = await f.text();
+    if (/\.xlsx$/i.test(f.name)) {
+      try {
+        return loadText(f.name, rowsToTsv(readXlsx(await f.arrayBuffer())), "\t");
+      } catch {
+        return setError("Couldn't read that Excel file. Save it as .xlsx (or CSV) and try again.");
+      }
+    }
+    if (/\.xls$/i.test(f.name)) return setError("Old .xls files aren't supported. In Excel, use Save As → .xlsx or CSV.");
+    loadText(f.name, await f.text(), f.name.toLowerCase().endsWith(".tsv") ? "\t" : undefined);
+  };
+  /** Shared by files, Excel sheets and pasted text (e.g. a Quizlet export). */
+  const loadText = (name: string, raw: string, forceDelim?: string) => {
     const { body, delim: ankiDelim, html } = readAnkiHeaders(raw);
-    const d = ankiDelim ?? (f.name.toLowerCase().endsWith(".tsv") ? "\t" : detectDelimiter(body));
+    const d = forceDelim ?? ankiDelim ?? detectDelimiter(body);
     const rows = parseDelimited(body, d);
-    if (!rows.length) return setError("The file is empty.");
+    if (!rows.length) return setError(name === PASTED ? "Paste some text first." : "The file is empty.");
     const g = guessMapping(rows);
-    setFile({ name: f.name, text: body, html });
+    setFile({ name, text: body, html });
     setDelim(d);
     setHasHeader(g.hasHeader);
     setRoles(g.roles);
-    if (!initialDeck && deckId === "new" && !newDeck) setNewDeck(f.name.replace(/\.[^.]+$/, ""));
+    if (!initialDeck && deckId === "new" && !newDeck && name !== PASTED) setNewDeck(name.replace(/\.[^.]+$/, ""));
   };
   if (initialFile && !loadedInitial.current) {
     loadedInitial.current = true;
@@ -142,16 +158,32 @@ function ImportWizard({ initialDeck, initialFile, onDone }: { initialDeck?: numb
     go("decks");
   };
 
+  if (!file && pasting)
+    return (
+      <div>
+        <p className="psub">Paste rows with the question and answer separated by a <b>tab</b> or <b>comma</b>, one card per line.</p>
+        <p className="psub small"><b>From Quizlet:</b> open your set → ⋯ → Export → keep "Tab" and "New line" → Copy text, then paste here. Copying cells from Excel or Google Sheets works too.</p>
+        <textarea className="input" style={{ minHeight: 200, marginTop: 10, fontFamily: "ui-monospace, Consolas, monospace", fontSize: 13 }} autoFocus
+          placeholder={"Capital of Ghana\tAccra\nDiscount factor v\t1 / (1 + i)"} value={pasted} onChange={(e) => setPasted(e.target.value)} />
+        {error && <p style={{ color: "var(--again)" }}>{error}</p>}
+        <div className="row" style={{ justifyContent: "flex-end", marginTop: 10 }}>
+          <button className="btn" onClick={() => (setPasting(false), setError(""))}>Back</button>
+          <button className="btn pri" disabled={!pasted.trim()} onClick={() => loadText(PASTED, pasted)}>Continue</button>
+        </div>
+      </div>
+    );
+
   if (!file)
     return (
       <div>
         <div className="card empty" style={{ borderStyle: "dashed", cursor: "pointer", padding: 40 }} onClick={() => inputRef.current?.click()}
           onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) void load(f); }}>
           <Icon name="upload" size={28} />
-          <div className="big" style={{ marginTop: 8 }}>Choose a CSV file</div>
-          <p className="psub">or drop it here · .csv, .tsv, .txt (Anki "Notes in plain text" exports work too)</p>
+          <div className="big" style={{ marginTop: 8 }}>Choose a CSV or Excel file</div>
+          <p className="psub">or drop it here · .csv, .xlsx, .tsv, .txt (Anki "Notes in plain text" exports work too)</p>
         </div>
-        <input ref={inputRef} type="file" accept=".csv,.tsv,.txt" hidden onChange={(e) => e.target.files?.[0] && load(e.target.files[0])} />
+        <button className="linkbtn" style={{ marginTop: 10 }} onClick={() => (setPasting(true), setError(""))}>Or paste text, e.g. from Quizlet →</button>
+        <input ref={inputRef} type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden onChange={(e) => e.target.files?.[0] && load(e.target.files[0])} />
         {error && <p style={{ color: "var(--again)" }}>{error}</p>}
         <AiTip compact />
         <p className="psub small" style={{ marginTop: 14 }}>Expected columns: <b>Front, Back, Tags</b> (tags optional, separated by spaces). A header row is detected automatically. Fronts containing {"{{c1::…}}"} become cloze cards.</p>
