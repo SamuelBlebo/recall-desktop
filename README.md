@@ -38,7 +38,11 @@ The installer is created at `src-tauri/target/release/bundle/nsis/Recall_0.1.0_x
 
 ## Web version and sync
 
-The web version is at **https://recall-dp-app.web.app** (Firebase project `recall-dp-app`).
+The web version is at **https://recall.digitalprimegh.com** (Firebase project `recall-dp-app`). The default Firebase address https://recall-dp-app.web.app still works too.
+
+Anyone can create their own account there (email and password, or Google). Each account's cards are private. New accounts see a short getting-started guide. To sign out, use the button next to your name in the sidebar, or Settings → Sign out.
+
+The custom domain is a DNS record in DirectAdmin for `digitalprimegh.com`: CNAME `recall` → `recall-dp-app.web.app.` It is also listed under Firebase Authentication → Settings → Authorized domains so Google sign-in works on it.
 
 Sign in with the same email and password in the desktop app (Settings → Cloud sync) and on the web. Every change is mirrored to Firestore and other signed-in devices pick it up within seconds. Each device keeps its own local copy, so the app still works offline and catches up when it reconnects. The first sign-in on a device uploads the cards already on it.
 

@@ -6,7 +6,8 @@ import { toast } from "../lib/toast";
 import { openImport } from "../components/ImportCsv";
 import { deckOptions } from "../components/NoteEditor";
 import { confirmDialog } from "../components/ui";
-import { SyncCard } from "../components/Account";
+import { SignOutButton, SyncCard } from "../components/Account";
+import { useSync } from "../lib/cloud/status";
 import { InstallCard } from "../components/Install";
 import type { Settings } from "../lib/types";
 
@@ -30,6 +31,7 @@ function Num({ label, k, min, max, hint }: { label: string; k: keyof Settings; m
 
 export function SettingsPage() {
   useStore();
+  const sync = useSync();
   const s = S.settings;
   const restoreRef = useRef<HTMLInputElement>(null);
   const [exportDeck, setExportDeck] = useState<number | "">("");
@@ -48,7 +50,7 @@ export function SettingsPage() {
 
   return (
     <>
-      <div className="phead"><h1>Settings</h1></div>
+      <div className="phead"><h1>Settings</h1>{sync.email && <span className="psub">Signed in as <b>{sync.email}</b></span>}{sync.email && <SignOutButton />}</div>
       <div className="grid2">
         <div className="card pad">
           <p className="ptitle" style={{ fontSize: 15 }}>Scheduler (FSRS)</p>

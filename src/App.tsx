@@ -11,7 +11,7 @@ import { SettingsPage } from "./pages/Settings";
 import { Palette, paletteOpen, setPalette } from "./components/Palette";
 import { openImport } from "./components/ImportCsv";
 import { Icon, ModalHost, Toasts, anyModalOpen, go, useNav, type View } from "./components/ui";
-import { WebSignIn } from "./components/Account";
+import { SignOutButton, WebSignIn } from "./components/Account";
 import { Onboarding } from "./components/Onboarding";
 import { cloudConfigured } from "./lib/cloud/config";
 import { syncLabel, useSync } from "./lib/cloud/status";
@@ -41,7 +41,8 @@ function Side() {
         {btn(["settings", "Settings"])}
         <div className="user">
           <div className="av">{(name || "?").slice(0, 1).toUpperCase()}</div>
-          <div><b>{name || "You"}</b><span>{sync.state !== "off" && sync.state !== "signedOut" ? syncLabel(sync) : S.storage === "sqlite" ? "Offline · saved on this PC" : "This browser only"}</span></div>
+          <div style={{ minWidth: 0, flex: 1 }}><b>{name || "You"}</b><span>{sync.state !== "off" && sync.state !== "signedOut" ? syncLabel(sync) : S.storage === "sqlite" ? "Offline · saved on this PC" : "This browser only"}</span></div>
+          {sync.email && <SignOutButton compact />}
         </div>
       </div>
     </aside>

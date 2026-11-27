@@ -147,6 +147,7 @@ const PATHS: Record<string, string> = {
   search: "M11 5a6 6 0 1 0 0 12a6 6 0 1 0 0-12zM20 20l-4.5-4.5",
   calendar: "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4",
   upload: "M12 16V4M7 9l5-5 5 5M5 20h14",
+  logout: "M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10",
   dots: "M5 12h.01M12 12h.01M19 12h.01",
   expand: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
 };

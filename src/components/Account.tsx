@@ -3,6 +3,7 @@ import { cloudConfigured } from "../lib/cloud/config";
 import { syncLabel, useSync } from "../lib/cloud/status";
 import { isDesktop } from "../lib/persist";
 import { toast } from "../lib/toast";
+import { Icon } from "./ui";
 
 const auth = () => import("../lib/cloud/auth");
 
@@ -116,7 +117,7 @@ export function SyncCard() {
   );
 }
 
-function SignOutButton() {
+export function SignOutButton({ compact }: { compact?: boolean }) {
   const [busy, setBusy] = useState(false);
   const leave = async () => {
     setBusy(true);
@@ -127,6 +128,8 @@ function SignOutButton() {
       setBusy(false);
     }
   };
+  if (compact)
+    return <button className="btn sm ghost signout" disabled={busy} onClick={leave} title="Sign out" aria-label="Sign out"><Icon name="logout" size={16} /></button>;
   return <button className="btn" disabled={busy} onClick={leave}>{busy ? "Saving and signing out…" : "Sign out"}</button>;
 }
 
