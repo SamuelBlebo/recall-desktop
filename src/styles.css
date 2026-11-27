@@ -307,19 +307,23 @@ svg text { fill: var(--mute); font-size: 10px; }
 .obcard h2 { font-size: 24px; font-weight: 500; letter-spacing: -.02em; margin: 2px 0 8px; }
 .obcard .psub { font-size: 14px; line-height: 1.55; }
 .obstep { font-size: 12px; font-weight: 600; color: var(--brand); margin: 18px 0 0; text-transform: uppercase; letter-spacing: .06em; }
-.ob-art { background: var(--panel2); border-radius: 16px; padding: 18px; min-height: 168px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
-.ob-row { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
-.ob-row.ob-sub { margin-left: 22px; }
-.ob-row span { color: var(--mute); font-size: 11px; letter-spacing: -2px; }
-.ob-row em { margin-left: auto; font-style: normal; font-weight: 600; color: var(--new); }
-.ob-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14px; }
-.ob-card small { display: block; font-size: 11px; color: var(--mute); }
-.ob-card.big { text-align: center; padding: 22px; font-size: 18px; }
-.ob-rate { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.ob-rate span { text-align: center; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 0; font-size: 12px; font-weight: 600; }
-.ob-rate .g1 { color: var(--again); } .ob-rate .g2 { color: var(--hard); } .ob-rate .g3 { color: var(--good); } .ob-rate .g4 { color: var(--easy); }
-.ob-days { display: grid; grid-template-columns: repeat(7, 22px); gap: 5px; justify-content: center; }
-.ob-days i { width: 22px; height: 22px; border-radius: 5px; background: var(--good); }
+.ig { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 10px; margin-top: 16px; position: relative; }
+.ig::before { content: ""; position: absolute; left: 12%; right: 12%; top: 27px; border-top: 2px dashed var(--line); }
+.ig-step { position: relative; text-align: center; display: grid; justify-items: center; align-content: start; gap: 4px; }
+.ig-ico { position: relative; width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: var(--panel2); border: 1px solid var(--line); color: var(--ink); margin-bottom: 6px; }
+.ig-ico span { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--panel); font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+.ig-step b { font-size: 13px; font-weight: 600; }
+.ig-step p { margin: 0; font-size: 12px; line-height: 1.4; color: var(--mute); }
+.ig-step.hot .ig-ico { background: var(--brand); border-color: var(--brand); color: #fff; }
+.ig-step.hot .ig-ico span { background: #fff; color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+.ig-step em { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .06em; color: var(--brand); border: 1px solid var(--brand); border-radius: 99px; padding: 0 7px; margin-top: 2px; }
+.ig-csv { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 13px; }
+.ig-csv div { display: grid; grid-template-columns: 1fr 1fr; }
+.ig-csv div + div { border-top: 1px solid var(--line); }
+.ig-csv b, .ig-csv span { padding: 7px 12px; }
+.ig-csv b { background: var(--panel2); font-size: 12px; }
+.ig-csv b + b, .ig-csv span + span { border-left: 1px solid var(--line); }
+.obchoice.hot { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
 .obchoices { display: grid; gap: 10px; margin-top: 14px; }
 .obchoice { text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 14px 16px; display: grid; gap: 2px; }
 .obchoice:hover { border-color: var(--ink); }
@@ -337,5 +341,7 @@ svg text { fill: var(--mute); font-size: 10px; }
 }
 @media (max-width: 760px) {
   .obcard .logo { display: flex; }
+  .ig { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+  .ig::before { display: none; }
   .obcard { padding: 20px 18px 16px; }
 }
