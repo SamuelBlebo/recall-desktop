@@ -266,3 +266,76 @@ svg text { fill: var(--mute); font-size: 10px; }
   .modal, .modal.wide, .pal { width: calc(100vw - 24px); max-height: 88dvh; }
   input, select, textarea { font-size: 16px; } /* stops iOS zooming into fields */
 }
+
+/* sign in / create account */
+.authpage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100dvh; background: var(--bg); }
+.authhero { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 40px 48px; color: #fff; background: radial-gradient(120% 90% at 0% 0%, #2a2a2e 0%, #141414 60%), #141414; position: relative; overflow: hidden; }
+.authhero::after { content: ""; position: absolute; width: 420px; height: 420px; right: -140px; bottom: -160px; border-radius: 50%; background: var(--brand); opacity: .16; filter: blur(10px); }
+.authhero .logo { padding: 0; color: #fff; }
+.authhero h1 { font-size: 44px; line-height: 1.08; max-width: 460px; }
+.authhero > div > p { font-size: 16px; color: #c9c9c6; max-width: 440px; margin: 14px 0 26px; }
+.authhero ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; max-width: 440px; }
+.authhero li { position: relative; padding-left: 28px; color: #c9c9c6; }
+.authhero li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--brand); box-shadow: inset 0 0 0 4px #141414; }
+.authhero li b { color: #fff; font-weight: 600; }
+.authhero > .small { color: #8e8e94; margin: 0; position: relative; z-index: 1; }
+.authside { display: grid; place-items: center; padding: 32px 20px; background: var(--panel); }
+.authcard { width: min(400px, 100%); }
+.authcard h2 { font-size: 28px; font-weight: 500; letter-spacing: -.03em; margin: 0; }
+.authcard .mobonly { display: none; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--panel2); border-radius: 12px; padding: 4px; margin-bottom: 18px; }
+.seg button { border: 0; background: none; padding: 8px; border-radius: 9px; font-weight: 500; color: var(--mute); }
+.seg button.on { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.btn.wide { width: 100%; justify-content: center; padding: 11px 14px; }
+.gbtn { gap: 10px; }
+.or { display: flex; align-items: center; gap: 12px; color: var(--mute); font-size: 12px; margin: 16px 0 2px; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.authform .input { padding: 11px 12px; }
+.pwbox { position: relative; }
+.pwbox .input { padding-right: 44px; }
+.pweye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--mute); width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; }
+.pweye:hover { color: var(--ink); background: var(--panel2); }
+.linkbtn { border: 0; background: none; padding: 0; color: var(--mute); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.linkbtn:hover:not(:disabled) { color: var(--ink); }
+.linkbtn:disabled { opacity: .5; cursor: default; }
+.autherr { margin: 12px 0 0; padding: 9px 12px; border-radius: 10px; font-size: 13px; color: var(--again); background: color-mix(in srgb, var(--again) 10%, transparent); }
+
+/* first-run guide */
+.obpage { display: grid; place-items: center; min-height: 100dvh; padding: 20px; background: var(--bg); }
+.obcard { width: min(520px, 100%); padding: 24px 26px 20px; }
+.obtop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.obcard h2 { font-size: 24px; font-weight: 500; letter-spacing: -.02em; margin: 2px 0 8px; }
+.obcard .psub { font-size: 14px; line-height: 1.55; }
+.obstep { font-size: 12px; font-weight: 600; color: var(--brand); margin: 18px 0 0; text-transform: uppercase; letter-spacing: .06em; }
+.ob-art { background: var(--panel2); border-radius: 16px; padding: 18px; min-height: 168px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.ob-row { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+.ob-row.ob-sub { margin-left: 22px; }
+.ob-row span { color: var(--mute); font-size: 11px; letter-spacing: -2px; }
+.ob-row em { margin-left: auto; font-style: normal; font-weight: 600; color: var(--new); }
+.ob-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14px; }
+.ob-card small { display: block; font-size: 11px; color: var(--mute); }
+.ob-card.big { text-align: center; padding: 22px; font-size: 18px; }
+.ob-rate { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ob-rate span { text-align: center; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 0; font-size: 12px; font-weight: 600; }
+.ob-rate .g1 { color: var(--again); } .ob-rate .g2 { color: var(--hard); } .ob-rate .g3 { color: var(--good); } .ob-rate .g4 { color: var(--easy); }
+.ob-days { display: grid; grid-template-columns: repeat(7, 22px); gap: 5px; justify-content: center; }
+.ob-days i { width: 22px; height: 22px; border-radius: 5px; background: var(--good); }
+.obchoices { display: grid; gap: 10px; margin-top: 14px; }
+.obchoice { text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 14px 16px; display: grid; gap: 2px; }
+.obchoice:hover { border-color: var(--ink); }
+.obchoice span { color: var(--mute); font-size: 13px; }
+.obfoot { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+.obdots { display: flex; gap: 6px; }
+.obdots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.obdots i.on { background: var(--ink); width: 20px; border-radius: 99px; }
+
+@media (max-width: 860px) {
+  .authpage { grid-template-columns: 1fr; }
+  .authhero { display: none; }
+  .authside { align-items: start; padding-top: 8vh; }
+  .authcard .logo.mobonly { display: flex; padding: 0 0 26px; }
+}
+@media (max-width: 760px) {
+  .obcard .logo { display: flex; }
+  .obcard { padding: 20px 18px 16px; }
+}

@@ -71,6 +71,7 @@ export function SettingsPage() {
           </select>
           <label className="f">Your name</label>
           <input className="input" value={s.profileName} onChange={(e) => updateSettings({ profileName: e.target.value })} />
+          <button className="btn sm ghost" style={{ marginTop: 10 }} onClick={() => window.dispatchEvent(new Event("recall-guide"))}>Show the getting-started guide</button>
 
           <p className="ptitle" style={{ fontSize: 15, marginTop: 22 }}>Backups</p>
           <p className="psub small">

@@ -75,6 +75,7 @@ export interface Settings {
   backupEveryMin: number;
   keepBackups: number;
   lastBackup: number;
+  onboarded: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -89,6 +90,7 @@ export const DEFAULT_SETTINGS: Settings = {
   backupEveryMin: 30,
   keepBackups: 30,
   lastBackup: 0,
+  onboarded: false,
 };
 
 export interface Snapshot {

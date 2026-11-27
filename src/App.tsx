@@ -12,6 +12,7 @@ import { Palette, paletteOpen, setPalette } from "./components/Palette";
 import { openImport } from "./components/ImportCsv";
 import { Icon, ModalHost, Toasts, anyModalOpen, go, useNav, type View } from "./components/ui";
 import { WebSignIn } from "./components/Account";
+import { Onboarding } from "./components/Onboarding";
 import { cloudConfigured } from "./lib/cloud/config";
 import { syncLabel, useSync } from "./lib/cloud/status";
 
@@ -63,6 +64,14 @@ export default function App() {
     }
   });
   const [dragging, setDragging] = useState(false);
+  const [guide, setGuide] = useState(false);
+
+  // Settings → "Show the guide again"
+  useEffect(() => {
+    const open = () => setGuide(true);
+    window.addEventListener("recall-guide", open);
+    return () => window.removeEventListener("recall-guide", open);
+  }, []);
 
   // global shortcuts
   useEffect(() => {
@@ -156,6 +165,10 @@ export default function App() {
         setSkipSignIn(true);
       }} />
     );
+
+  // first run: wait until the account's cards have arrived so returning users never see it
+  const settled = sync.state === "synced" || sync.state === "off" || sync.state === "signedOut";
+  if (guide || (settled && !S.settings.onboarded && !S.decks.length)) return <Onboarding onDone={() => setGuide(false)} />;
 
   const Page = PAGES[nav.view];
   return (
