@@ -32,7 +32,7 @@ function Side() {
   );
   return (
     <aside className="side">
-      <div className="logo"><i />recall</div>
+      <div className="logo"><i />recall<em>csv</em></div>
       <button className="search" onClick={() => setPalette(true)}><Icon name="search" size={16} />Search<kbd>Ctrl K</kbd></button>
       {NAV.map(btn)}
       <div className="navlbl">Analyze</div>
@@ -148,7 +148,7 @@ export default function App() {
     return (
       <div className="loading" style={{ padding: 30, textAlign: "center" }}>
         <div>
-          <p className="ptitle">Recall couldn't open your collection</p>
+          <p className="ptitle">Recall CSV couldn't open your collection</p>
           <p className="psub" style={{ maxWidth: 520 }}>{s.loadError}</p>
           <p className="psub">Your backups are in the "backups" folder next to recall.db.</p>
         </div>
@@ -169,7 +169,7 @@ export default function App() {
 
   // first run: wait until the account's cards have arrived so returning users never see it
   const settled = sync.state === "synced" || sync.state === "off" || sync.state === "signedOut";
-  if (guide || (settled && !S.settings.onboarded && !S.decks.length)) return <Onboarding onDone={() => setGuide(false)} />;
+  if (guide || (settled && !S.settings.onboarded && !S.decks.length)) return <><Onboarding onDone={() => setGuide(false)} /><Toasts /></>;
 
   const Page = PAGES[nav.view];
   return (

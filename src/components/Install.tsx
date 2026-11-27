@@ -8,7 +8,7 @@ const showable = () => !isDesktop() && import.meta.env.PROD && !isStandalone();
 /** How to install on this device: a button where the browser allows it, steps otherwise. */
 function HowTo() {
   const canInstall = useCanInstall();
-  if (canInstall) return <button className="btn pri" onClick={() => void promptInstall()}>Install Recall</button>;
+  if (canInstall) return <button className="btn pri" onClick={() => void promptInstall()}>Install Recall CSV</button>;
   if (isIos())
     return <p className="psub small">In Safari, tap the <b>Share</b> button (the square with an arrow), then <b>Add to Home Screen</b>.</p>;
   return <p className="psub small">Open your browser's menu (⋮) and choose <b>Install app</b> or <b>Add to Home screen</b>.</p>;
@@ -20,7 +20,7 @@ export function InstallCard() {
   return (
     <div className="card pad mt">
       <p className="ptitle" style={{ fontSize: 15 }}>Install the app</p>
-      <p className="psub small">Put Recall on your home screen or desktop. It opens full screen like a normal app and works without internet; your changes sync when you're back online.</p>
+      <p className="psub small">Put Recall CSV on your home screen or desktop. It opens full screen like a normal app and works without internet; your changes sync when you're back online.</p>
       <div style={{ marginTop: 8 }}><HowTo /></div>
     </div>
   );
@@ -50,7 +50,7 @@ export function InstallBanner() {
   return (
     <div className="card pad install-banner">
       <div style={{ flex: 1, minWidth: 0 }}>
-        <p className="ptitle" style={{ fontSize: 15 }}>Get the Recall app</p>
+        <p className="ptitle" style={{ fontSize: 15 }}>Get the Recall CSV app</p>
         <p className="psub small" style={{ marginBottom: 8 }}>Install it to your home screen: full screen, and it works offline.</p>
         <HowTo />
       </div>

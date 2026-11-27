@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Recall",
+  "productName": "Recall CSV",
   "version": "0.1.0",
   "identifier": "com.blebo.recall",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Recall",
+        "title": "Recall CSV",
         "width": 1280,
         "height": 840,
         "minWidth": 960,

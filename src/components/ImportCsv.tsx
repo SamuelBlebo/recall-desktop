@@ -7,6 +7,7 @@ import { toast } from "../lib/toast";
 import type { NoteKind } from "../lib/types";
 import { deckOptions } from "./NoteEditor";
 import { Icon, Modal, go, openModal } from "./ui";
+import { AiTip } from "./AiTip";
 
 const DELIMS: [string, string][] = [[",", "Comma"], ["\t", "Tab"], [";", "Semicolon"], ["|", "Pipe"]];
 const ROLES: [ColumnRole, string][] = [["front", "Front"], ["back", "Back"], ["tags", "Tags"], ["deck", "Deck"], ["ignore", "Ignore"]];
@@ -152,6 +153,7 @@ function ImportWizard({ initialDeck, initialFile, onDone }: { initialDeck?: numb
         </div>
         <input ref={inputRef} type="file" accept=".csv,.tsv,.txt" hidden onChange={(e) => e.target.files?.[0] && load(e.target.files[0])} />
         {error && <p style={{ color: "var(--again)" }}>{error}</p>}
+        <AiTip compact />
         <p className="psub small" style={{ marginTop: 14 }}>Expected columns: <b>Front, Back, Tags</b> (tags optional, separated by spaces). A header row is detected automatically. Fronts containing {"{{c1::…}}"} become cloze cards.</p>
       </div>
     );

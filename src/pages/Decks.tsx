@@ -116,7 +116,7 @@ export function DecksPage() {
         <div className="phead"><h1>Decks</h1></div>
         <InstallBanner />
         <div className="card empty">
-          <div className="big">Welcome to Recall</div>
+          <div className="big">Welcome to Recall CSV</div>
           <p className="psub" style={{ marginBottom: 20 }}>
             {sync.state === "off" || sync.state === "signedOut"
               ? S.storage === "sqlite" ? "Everything stays on this PC. No internet needed." : "Your cards are saved in this browser."

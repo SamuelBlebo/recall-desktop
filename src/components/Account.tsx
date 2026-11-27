@@ -138,13 +138,13 @@ export function WebSignIn({ onSkip }: { onSkip: () => void }) {
   return (
     <div className="authpage">
       <section className="authhero">
-        <div className="logo"><i />recall</div>
+        <div className="logo"><i />recall<em>csv</em></div>
         <div>
           <h1>Remember what you study.</h1>
           <p>Flashcards that come back right before you forget them, so you learn more in less time.</p>
           <ul>
-            <li><b>Smart reviews.</b> Recall schedules every card for you.</li>
-            <li><b>Bring your notes.</b> Type cards or import a CSV in seconds.</li>
+            <li><b>Smart reviews.</b> Recall CSV schedules every card for you.</li>
+            <li><b>Bring your notes.</b> Type cards, or let AI turn your slides into a CSV and import it.</li>
             <li><b>Everywhere.</b> Your decks sync across phone, laptop and desktop.</li>
           </ul>
         </div>
@@ -152,7 +152,7 @@ export function WebSignIn({ onSkip }: { onSkip: () => void }) {
       </section>
       <section className="authside">
         <div className="authcard">
-          <div className="logo mobonly"><i />recall</div>
+          <div className="logo mobonly"><i />recall<em>csv</em></div>
           <h2>Welcome</h2>
           <p className="psub" style={{ marginBottom: 18 }}>Sign in, or create a free account to get started.</p>
           <SignInForm />

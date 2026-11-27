@@ -1,4 +1,4 @@
-# Recall Desktop
+# Recall CSV
 
 An offline, Anki-style flashcard app for your PC. Built with Tauri 2, React, TypeScript, SQLite and FSRS (ts-fsrs). No internet is needed to use it.
 

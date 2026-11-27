@@ -40,7 +40,7 @@ export function SettingsPage() {
   const restore = async (f: File) => {
     try {
       const snap = JSON.parse(await f.text());
-      if (!(await confirmDialog(`Replace everything in Recall with "${f.name}"? Your current collection is backed up first.`, { title: "Restore backup", confirm: "Restore", danger: true }))) return;
+      if (!(await confirmDialog(`Replace everything in Recall CSV with "${f.name}"? Your current collection is backed up first.`, { title: "Restore backup", confirm: "Restore", danger: true }))) return;
       await restoreSnapshot(snap);
       toast("Backup restored");
     } catch (e) {
@@ -121,7 +121,7 @@ export function SettingsPage() {
           </div>
         </div>
       </div>
-      <p className="psub small" style={{ marginTop: 16 }}>Recall {__APP_VERSION__} · works offline · storage: {S.storage === "sqlite" ? "SQLite on this PC" : "this browser"}</p>
+      <p className="psub small" style={{ marginTop: 16 }}>Recall CSV {__APP_VERSION__} · works offline · storage: {S.storage === "sqlite" ? "SQLite on this PC" : "this browser"}</p>
     </>
   );
 }
