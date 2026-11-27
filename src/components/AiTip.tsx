@@ -1,8 +1,8 @@
 import { toast } from "../lib/toast";
 
 /** What to paste into ChatGPT, Claude or Gemini along with lecture slides. */
-export const AI_PROMPT = `Turn the attached slides into flashcards I can import into Recall (Anki-style).
-Reply with a downloadable CSV file only:
+export const AI_PROMPT = `Turn the attached slides into Anki flashcards.
+Give me an Anki CSV file I can download and import:
 - Two columns with a header row: Front,Back
 - One fact or idea per card. Front = a short question, Back = a short answer.
 - Write formulas in LaTeX between $ signs, e.g. $v = 1/(1+i)$.
