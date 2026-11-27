@@ -52,7 +52,21 @@ export function useTip(id: TipId, when: boolean) {
 const seen = () => new Set(S.settings.seenTips);
 export const resetTips = () => updateSettings({ seenTips: [], tips: true });
 
-/** Shows the first relevant tip that hasn't been seen, after a short pause. `inline` sits in the page instead of floating. */
+const HIDE_KEY = "recall-tip-hidden";
+const today = () => new Date().toDateString();
+const hiddenToday = () => {
+  try {
+    return localStorage.getItem(HIDE_KEY) === today();
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * Shows the first relevant tip that hasn't been seen, after a short pause.
+ * `inline` sits in the Decks page and, when nothing new is relevant, keeps a
+ * tip of the day there that you can flip through.
+ */
 export function TipHost({ inline }: { inline?: boolean }) {
   useStore();
   const nav = useNav();
@@ -60,6 +74,9 @@ export function TipHost({ inline }: { inline?: boolean }) {
   const s = seen();
   const next = S.settings.tips ? active.find((id) => !s.has(id)) : undefined;
   const [shown, setShown] = useState<string | null>(null);
+  const pool = Object.keys(TIPS).filter((id) => keyboardTips() || (id !== "keys" && id !== "palette"));
+  const [turn, setTurn] = useState(() => Math.floor(Date.now() / 86_400_000) % pool.length);
+  const [hidden, setHidden] = useState(hiddenToday);
 
   useEffect(() => {
     setShown(null);
@@ -68,20 +85,30 @@ export function TipHost({ inline }: { inline?: boolean }) {
     return () => clearTimeout(t);
   }, [next]);
 
-  if (!shown || shown !== next) return null;
-  const tip = TIPS[shown];
-  const dismiss = () => updateSettings({ seenTips: [...S.settings.seenTips, shown] });
+  const fresh = shown && shown === next ? shown : null;
+  if (!S.settings.tips || (!fresh && (!inline || hidden))) return null;
+  const id = fresh ?? pool[turn % pool.length];
+  const tip = TIPS[id];
+  const dismiss = () => {
+    if (fresh) return updateSettings({ seenTips: [...S.settings.seenTips, fresh] });
+    try {
+      localStorage.setItem(HIDE_KEY, today());
+    } catch {
+      /* it just comes back next visit */
+    }
+    setHidden(true);
+  };
   return (
     <div className={`tippop ${inline ? "inline" : nav.view === "study" ? "top" : ""}`} role="status">
       <div className="tippop-head">
-        <span className="aitip-badge">Tip</span>
-        <b>{tip.title}</b>
-        <button className="tippop-x" onClick={dismiss} aria-label="Dismiss tip">×</button>
+        <span className="aitip-badge">{fresh ? "Tip" : "Tip of the day"}</span>
+        <button className="tippop-x" onClick={dismiss} aria-label={fresh ? "Dismiss tip" : "Hide tips for today"} title={fresh ? "Dismiss" : "Hide for today"}>×</button>
       </div>
+      <b className="tippop-title">{tip.title}</b>
       <p>{tip.body}</p>
       <div className="row" style={{ gap: 6, marginTop: 10 }}>
-        {tip.action && <button className="btn sm pri" onClick={() => (tip.action![1](), dismiss())}>{tip.action[0]}</button>}
-        <button className="btn sm ghost" onClick={dismiss}>Got it</button>
+        {tip.action && <button className="btn sm pri" onClick={() => (tip.action![1](), fresh && dismiss())}>{tip.action[0]}</button>}
+        {fresh ? <button className="btn sm ghost" onClick={dismiss}>Got it</button> : <button className="btn sm ghost" onClick={() => setTurn(turn + 1)}>Next tip →</button>}
         <button className="linkbtn" style={{ marginLeft: "auto", fontSize: 12 }} onClick={() => updateSettings({ tips: false })}>Turn off tips</button>
       </div>
     </div>

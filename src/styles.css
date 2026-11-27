@@ -342,7 +342,8 @@ svg text { fill: var(--mute); font-size: 10px; }
 
 .tippop { position: fixed; right: 20px; bottom: 20px; z-index: 55; width: min(340px, calc(100vw - 24px)); background: var(--panel); border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--line)); border-radius: 16px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .14); animation: tipin .25s ease-out; }
 .tippop-head { display: flex; align-items: center; gap: 8px; }
-.tippop-head b { flex: 1; font-size: 14px; }
+.tippop-head { justify-content: space-between; }
+.tippop-title { display: block; font-size: 14px; margin-top: 8px; }
 .tippop-x { border: 0; background: none; color: var(--mute); font-size: 20px; line-height: 1; padding: 0 2px; }
 .tippop-x:hover { color: var(--ink); }
 .tippop p { margin: 6px 0 0; font-size: 13px; color: var(--mute); line-height: 1.5; }
