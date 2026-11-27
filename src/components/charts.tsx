@@ -166,10 +166,10 @@ export function ActivityPanel() {
         <div style={{ marginTop: 10 }}><Heatmap /></div>
         <div className="astats">
           {stat("Due today", all.due + all.learn)}
-          {stat("Reviewed today", reviewedToday())}
-          {stat("Day streak", streak())}
-          {stat("Retention · 30d", ret == null ? "–" : ret + "%")}
-          {stat("This semester", sem.reviews.toLocaleString(), `studied ${sem.daysStudied}/${span} days`)}
+          {stat("Reviewed", reviewedToday())}
+          {stat("Streak", streak())}
+          {stat("Retention", ret == null ? "–" : ret + "%")}
+          {stat("This semester", sem.reviews.toLocaleString(), `${sem.daysStudied}/${span} days`)}
         </div>
       </div>
       </>}
