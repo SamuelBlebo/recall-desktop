@@ -1,6 +1,6 @@
 {
-  "name": "Recall CSV",
-  "short_name": "Recall CSV",
+  "name": "Recall",
+  "short_name": "Recall",
   "description": "Flashcards with spaced repetition. Study anywhere, synced across your devices.",
   "id": "/",
   "start_url": "/",

@@ -8,7 +8,7 @@ import { openImport } from "./ImportCsv";
 import { go } from "./ui";
 import { AiTip } from "./AiTip";
 
-/** The four steps of using Recall CSV, shown as one picture. */
+/** The four steps of using Recall, shown as one picture. */
 const FLOW: { icon: string; title: string; text: string; hot?: boolean }[] = [
   { icon: "M4 6h16M4 12h16M4 18h10", title: "Make a deck", text: "One per subject. Add subdecks inside." },
   { icon: "M12 16V4M7 9l5-5 5 5M5 20h14", title: "Add cards", text: "Type them, or upload a CSV.", hot: true },
@@ -50,7 +50,7 @@ export function Onboarding({ onDone }: { onDone?: () => void }) {
     <div className="obpage">
       <div className="obcard card">
         <div className="obtop">
-          <div className="logo" style={{ padding: 0 }}><i />recall<em>csv</em></div>
+          <div className="logo" style={{ padding: 0 }}><i />recall</div>
           <button className="linkbtn" onClick={() => finish()}>Skip</button>
         </div>
         {i === 0 ? (
@@ -75,7 +75,7 @@ export function Onboarding({ onDone }: { onDone?: () => void }) {
           <>
             <p className="obstep">Get started</p>
             <h2>Already have notes? Upload a CSV.</h2>
-            <p className="psub">Make a sheet with a <b>Front</b> and a <b>Back</b> column, save it as CSV, and Recall CSV turns every row into a card.</p>
+            <p className="psub">Make a sheet with a <b>Front</b> and a <b>Back</b> column, save it as CSV, and Recall turns every row into a card.</p>
             <div className="ig-csv">
               <div><b>Front</b><b>Back</b></div>
               <div><span>Discount factor v</span><span>1 / (1 + i)</span></div>

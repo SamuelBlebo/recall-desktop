@@ -32,7 +32,7 @@ function Side() {
   );
   return (
     <aside className="side">
-      <div className="logo"><i />recall<em>csv</em></div>
+      <div className="logo"><i />recall</div>
       <button className="search" onClick={() => setPalette(true)}><Icon name="search" size={16} />Search<kbd>Ctrl K</kbd></button>
       {NAV.map(btn)}
       <div className="navlbl">Analyze</div>
@@ -148,7 +148,7 @@ export default function App() {
     return (
       <div className="loading" style={{ padding: 30, textAlign: "center" }}>
         <div>
-          <p className="ptitle">Recall CSV couldn't open your collection</p>
+          <p className="ptitle">Recall couldn't open your collection</p>
           <p className="psub" style={{ maxWidth: 520 }}>{s.loadError}</p>
           <p className="psub">Your backups are in the "backups" folder next to recall.db.</p>
         </div>
